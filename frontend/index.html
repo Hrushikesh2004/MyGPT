@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101014">
+    <title>MyGPT - Your AI Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-header">
+            <div class="brand">
+                <div class="brand-icon">M</div>
+                <span>MyGPT</span>
+            </div>
+
+            <button class="icon-button mobile-close" onclick="toggleSidebar()">✕</button>
+        </div>
+
+        <button class="new-chat-button" onclick="newChat()">
+            <span>＋</span> New Chat
+        </button>
+
+        <div class="sidebar-section">
+            <p class="section-label">WORKSPACE</p>
+
+            <button class="nav-item active">
+                <span>◈</span> Chats
+            </button>
+
+            <button class="nav-item" onclick="alert('Coming soon!')">
+                <span>▤</span> Library
+            </button>
+        </div>
+
+        <div class="history-section">
+            <p class="section-label">RECENT CHATS</p>
+            <div id="chat-history"></div>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="user-avatar">H</div>
+            <div class="user-details">
+                <strong>My Workspace</strong>
+                <span>Local AI Assistant</span>
+            </div>
+            <span class="footer-menu">•••</span>
+        </div>
+
+    </aside>
+
+    <!-- Main Application -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="icon-button menu-button" onclick="toggleSidebar()">☰</button>
+                <span class="mobile-brand">MyGPT</span>
+                <span class="model-name">MyGPT <span class="model-version">1.0</span></span>
+            </div>
+
+            <div class="topbar-right">
+                <div class="connection-status">
+                    <span class="status-dot"></span>
+                    Local AI
+                </div>
+            </div>
+
+        </header>
+
+        <!-- Chat Area -->
+        <section class="chat-area" id="chat-area">
+
+            <div class="welcome-screen" id="welcome-screen">
+
+                <div class="welcome-logo">M</div>
+
+                <h1>How can I help you today?</h1>
+
+                <p class="welcome-subtitle">
+                    Your ideas, questions and curiosity start here.
+                </p>
+
+                <div class="suggestion-grid">
+
+                    <button class="suggestion-card"
+                        onclick="useSuggestion('Explain artificial intelligence in simple words.')">
+                        <span class="suggestion-icon">✧</span>
+                        <strong>Learn something</strong>
+                        <span>Explore new concepts and ideas</span>
+                    </button>
+
+                    <button class="suggestion-card"
+                        onclick="useSuggestion('Help me write a Python program.')">
+                        <span class="suggestion-icon">⌘</span>
+                        <strong>Write code</strong>
+                        <span>Build and understand programs</span>
+                    </button>
+
+                    <button class="suggestion-card"
+                        onclick="useSuggestion('Give me some creative project ideas.')">
+                        <span class="suggestion-icon">◇</span>
+                        <strong>Get creative</strong>
+                        <span>Turn your ideas into reality</span>
+                    </button>
+
+                    <button class="suggestion-card"
+                        onclick="useSuggestion('Help me plan my day effectively.')">
+                        <span class="suggestion-icon">◷</span>
+                        <strong>Plan something</strong>
+                        <span>Organize your thoughts and tasks</span>
+                    </button>
+
+                </div>
+            </div>
+
+            <div class="messages" id="messages"></div>
+
+        </section>
+
+        <!-- Composer -->
+        <footer class="composer-container">
+
+            <div class="composer">
+
+
+<div id="attachment-preview" class="attachment-preview" style="display: none;">
+
+    <div class="attachment-info">
+        <span class="attachment-icon">📄</span>
+
+        <div class="attachment-details">
+            <span id="attachment-name">document.pdf</span>
+            <small id="attachment-size">0 KB</small>
+        </div>
+    </div>
+
+    <button
+        type="button"
+        id="remove-file"
+        class="remove-file-btn"
+        aria-label="Remove attachment"
+    >
+        ×
+    </button>
+
+</div>
+
+
+                <textarea
+                    id="message-input"
+                    placeholder="Message MyGPT..."
+                    rows="1"
+                    aria-label="Message MyGPT"
+                ></textarea>
+
+                <div class="composer-bottom">
+
+                  
+<div class="composer-tools">
+
+    <label for="file-input" class="attach-button" title="Upload PDF or TXT">
+        📎
+    </label>
+
+    <input
+        type="file"
+        id="file-input"
+        accept=".pdf,.txt"
+        hidden
+    >
+
+    <span class="composer-hint">Powered by MyGPT AI</span>
+
+</div>
+
+
+                    <button id="send-button" class="send-button"
+                        onclick="sendMessage()" aria-label="Send message">
+                        ↑
+                    </button>
+
+                </div>
+
+            </div>
+
+            <p class="disclaimer">
+                MyGPT can make mistakes. Verify important information.
+            </p>
+
+        </footer>
+
+    </main>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

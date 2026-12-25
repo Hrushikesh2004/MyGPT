@@ -1,0 +1,7 @@
+
+fastapi==0.165.0
+uvicorn==0.55.0
+httpx==0.29.0
+SQLAlchemy==2.1.10
+pypdf==7.4.0
+python-multipart==0.0.34
