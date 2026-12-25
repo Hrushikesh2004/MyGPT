@@ -16,6 +16,12 @@ It provides a modern chat interface powered by a locally hosted language model, 
 - Document-based question answering
 - Dark-themed user interface
 
+## Screenshots
+
+### MyGPT Home Interface
+
+![MyGPT Home Interface](docs/images/mygpt-home.png)
+
 ## Technology Stack
 
 | Component | Technology |
